@@ -1,0 +1,15 @@
+{
+  "name": "Microphonic Fuzz MPC",
+  "manufacturer": "Jerzy Audio",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "JMFZ",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Micro Fuzz",
+  "file32": "VST/microphonic-fuzz-mpc-arm32.so",
+  "file64": "VST/microphonic-fuzz-mpc-arm64.so",
+  "description": "Original four-parameter feedback fuzz prototype"
+}
