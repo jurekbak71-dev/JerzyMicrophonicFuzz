@@ -1,5 +1,13 @@
 {
-  "kit": "amber",
+  "kit": {
+    "theme": "amber",
+    "accent": "ffffa500"
+  },
+  "style": {
+    "background": "ff1c1f23",
+    "accent": "ffffa500",
+    "text": "ffffffff"
+  },
   "qlinkGroups": "rows",
   "pages": [
     {
@@ -15,11 +23,11 @@
         },
         {
           "param": "Mix",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Output",
-          "widget": "fader"
+          "widget": "knob"
         }
       ]
     }
