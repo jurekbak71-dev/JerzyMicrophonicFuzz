@@ -1,0 +1,180 @@
+{
+  "kit": {
+    "theme": "amber",
+    "accent": "ffffa500"
+  },
+  "style": {
+    "background": "ff1c1f23"
+  },
+  "knobImage": "original-steel.png",
+  "knobFrames": 128,
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "FUZZ",
+      "controls": [
+        {
+          "param": "Fuzz Gain",
+          "widget": "knob"
+        },
+        {
+          "param": "Fuzz Type",
+          "widget": "switch"
+        },
+        {
+          "param": "Bias",
+          "widget": "knob"
+        },
+        {
+          "param": "Gate",
+          "widget": "knob"
+        },
+        {
+          "param": "Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Resonance",
+          "widget": "knob"
+        },
+        {
+          "param": "Instability",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "MIC",
+      "controls": [
+        {
+          "param": "Mic Distance",
+          "widget": "knob"
+        },
+        {
+          "param": "Mic Position",
+          "widget": "knob"
+        },
+        {
+          "param": "Mic Movement",
+          "widget": "knob"
+        },
+        {
+          "param": "Mic Sensitivity",
+          "widget": "knob"
+        },
+        {
+          "param": "Mic Mode",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FILTER",
+      "controls": [
+        {
+          "param": "Low Pass",
+          "widget": "knob"
+        },
+        {
+          "param": "LP Emphasis",
+          "widget": "knob"
+        },
+        {
+          "param": "High Pass",
+          "widget": "knob"
+        },
+        {
+          "param": "HP Emphasis",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "ROOM",
+      "controls": [
+        {
+          "param": "IR Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "Early Reflect",
+          "widget": "knob"
+        },
+        {
+          "param": "Room Decay",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FX",
+      "controls": [
+        {
+          "param": "Tremolo Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Tremolo Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Tremolo On",
+          "widget": "switch"
+        },
+        {
+          "param": "Flanger Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Flanger Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Flanger Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Flanger On",
+          "widget": "switch"
+        },
+        {
+          "param": "Octafuzz ON",
+          "widget": "switch"
+        },
+        {
+          "param": "Octave Mode",
+          "widget": "switch"
+        },
+        {
+          "param": "Octafuzz Level",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "OUTPUT",
+      "controls": [
+        {
+          "param": "Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "Output",
+          "widget": "knob"
+        },
+        {
+          "param": "Limiter",
+          "widget": "switch"
+        },
+        {
+          "param": "Bypass",
+          "widget": "switch"
+        }
+      ]
+    }
+  ]
+}
