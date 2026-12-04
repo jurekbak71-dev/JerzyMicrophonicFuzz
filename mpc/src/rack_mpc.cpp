@@ -1,9 +1,10 @@
 #include "mpc_plugin.h"
 #include "../../Source/FuzzEngine.h"
+#include "room_fft.h"
+#include "factory_native.h"
 class RackMPC final: public mpc::Plugin {
     FuzzEngine engine;
-    std::array<std::array<float,128>,2> roomDelay{};
-    unsigned cursor=0;
+    rack::Room room;
     static mpc::PluginInfo description(){
         mpc::PluginInfo i;i.name="Microphonic Fuzz Rack MPC";i.vendor="Jerzy Audio";
         i.uniqueId=MPC_FOURCC('J','M','F','R');i.version=1000;return i;
@@ -46,9 +47,17 @@ public:
         addParam(mpc::floatParam("early","Early Reflect",0,1,0.3,"",2));
         addParam(mpc::floatParam("decay","Room Decay",0,1,0.4,"",2));
         for(const auto& item : std::array<std::pair<const char*,const char*>,5>{{{"peakL","Peak L"},{"peakR","Peak R"},{"rmsL","RMS L"},{"rmsR","RMS R"},{"scope","Scope"}}}) { auto m=mpc::floatParam(item.first,item.second,0,1,0,"",3); m.automatable=false; addParam(m); }
+        addParam(mpc::choiceParam("roomMode","IR Source",{"User","Factory"},0));
+        addParam(mpc::choiceParam("factoryIR","Factory Room",{"Booth","Small Room","Studio","Plate","Hall"},0));
     }
-    void prepare(double sr,int) override {engine.prepare(sr);engine.clearIR();roomDelay={};cursor=0;}
-    void reset() override {engine.reset();roomDelay={};cursor=0;}
+    void prepare(double sr,int) override {
+        engine.prepare(sr);engine.clearIR();
+        std::array<std::vector<float>,6> kernels;
+        kernels[0]=rack::readWav(mpc::contentPath("UserIR.wav"),sr);
+        for(int i=0;i<5;++i){const auto& k=JerzyFactoryIR::kernels[i];std::vector<float> raw(k.frames);for(size_t j=0;j<k.count;++j)raw[k.taps[j].position]=float(k.taps[j].amplitude)/32768.f;auto& h=kernels[i+1];h.resize(size_t(std::ceil(raw.size()*sr/48000.)));for(size_t j=0;j<h.size();++j){double x=j*48000./sr;size_t a=std::min(size_t(x),raw.size()-1);float f=float(x-a);h[j]=raw[a]*(1-f)+raw[std::min(a+1,raw.size()-1)]*f;}if(h.size()<kernels[0].size())h.resize(kernels[0].size());for(size_t j=0;j<kernels[0].size();++j)h[j]+=kernels[0][j];}
+        room.select(getInt(39)?1+getInt(40):0,get(33));room.prepare(sr,std::move(kernels));
+    }
+    void reset() override {engine.reset();room.reset();}
     void process(mpc::ProcessContext& ctx) override {
         if(ctx.numFrames<=0||ctx.numOutputs<=0||!ctx.outputs)return;
         FuzzEngine::Parameters p;
@@ -86,16 +95,15 @@ public:
         p.irMix = 0.0f + (1.0f)*normalized(31,0.5f);
         p.early = 0.0f + (1.0f)*normalized(32,0.3f);
         p.decay = 0.0f + (1.0f)*normalized(33,0.4f);
+        room.select(getInt(39)?1+getInt(40):0,p.decay);
         engine.beginBlock();
         float peakL=0,peakR=0; double sumL=0,sumR=0;
         for(int i=0;i<ctx.numFrames;++i){
             float l=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0;
             float r=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l;
-            // Original RoomConvolution fallback: one quantum of pickup delay.
-            // No factory/user kernel is claimed by this first rack port.
-            std::array<float,2> reflected{roomDelay[0][cursor],roomDelay[1][cursor]},pickup{};
+            auto reflected=room.read();std::array<float,2> pickup{};
             engine.process(l,r,p,ctx.numOutputs>1,&reflected,&pickup);
-            roomDelay[0][cursor]=pickup[0];roomDelay[1][cursor]=pickup[1];cursor=(cursor+1)%128;
+            room.push(pickup);
             peakL=std::max(peakL,std::abs(l));peakR=std::max(peakR,std::abs(r));sumL+=double(l)*l;sumR+=double(r)*r;
             if(i==ctx.numFrames-1)setNormalised(38,std::clamp(.5f+.25f*(l+r),0.f,1.f));
             if(ctx.outputs[0])ctx.outputs[0][i]=l;
