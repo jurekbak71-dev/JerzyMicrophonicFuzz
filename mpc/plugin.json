@@ -1,0 +1,14 @@
+{
+  "name": "Microphonic Fuzz Rack MPC",
+  "manufacturer": "Jerzy Audio",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "JMFR",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Fuzz Rack",
+  "file32": "VST/microphonic-fuzz-rack-mpc-arm32.so",
+  "file64": "VST/microphonic-fuzz-rack-mpc-arm64.so"
+}
