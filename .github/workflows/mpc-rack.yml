@@ -23,6 +23,8 @@ jobs:
           git -C "$RUNNER_TEMP/mpc-sdk" checkout c2a720c87dd68cec2d95fe0382099f9b279c3707
       - name: Build ARM32 and ARM64
         run: python "$RUNNER_TEMP/mpc-sdk/tools/build.py" "$GITHUB_WORKSPACE/mpc"
+      - name: Customize original rack skin
+        run: python mpc/tools/customize_skin.py "$RUNNER_TEMP/mpc-sdk"
       - name: Host simulator
         run: |
           "$RUNNER_TEMP/mpc-sdk/.sdk-tools/host_sim" mpc/build/native/microphonic-fuzz-rack-mpc.so test --seconds 3 --wav /tmp/rack.wav
