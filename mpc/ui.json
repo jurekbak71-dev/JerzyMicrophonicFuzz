@@ -107,6 +107,15 @@
         {
           "param": "Room Decay",
           "widget": "knob"
+        },
+        {
+          "param": "IR Source",
+          "widget": "switch"
+        },
+        {
+          "param": "Factory Room",
+          "widget": "knob",
+          "overlay": "menu"
         }
       ]
     },
