@@ -13,6 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Convolution regression
+        run: |
+          g++ -std=c++17 -O2 -pthread mpc/tests/room_test.cpp -o /tmp/room-test
+          /tmp/room-test
       - name: Original artwork
         run: |
           python -m pip install Pillow==11.3.0
@@ -25,6 +29,8 @@ jobs:
         run: python "$RUNNER_TEMP/mpc-sdk/tools/build.py" "$GITHUB_WORKSPACE/mpc"
       - name: Customize original rack skin
         run: python mpc/tools/customize_skin.py "$RUNNER_TEMP/mpc-sdk"
+      - name: Validate final customized skin
+        run: python "$RUNNER_TEMP/mpc-sdk/tools/validate.py" "mpc/build/Jerzy Audio - VST - Microphonic Fuzz Rack MPC"
       - name: Host simulator
         run: |
           "$RUNNER_TEMP/mpc-sdk/.sdk-tools/host_sim" mpc/build/native/microphonic-fuzz-rack-mpc.so test --seconds 3 --wav /tmp/rack.wav
