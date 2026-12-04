@@ -93,8 +93,8 @@ public:
    if(++cursor<Q)return;cursor=0;fallback=input;
    for(unsigned c=0;c<2;++c){auto& a=history[c][head];a={};for(unsigned i=0;i<Q;++i)a[i]=input[c][i];fft(a,false);}
    if(previous>=0&&fade>=1){slots[previous].owner.store(0);previous=-1;}
-   if(previous<0){int next=pending.exchange(-1);if(next>=0){
-     previous=active;oldOverlap=overlap;active=next;slots[active].owner.store(3);overlap={};fade=previous>=0?0:1;
+   if(previous<0){int next=pending.load(std::memory_order_acquire);if(next>=0){
+     previous=active;oldOverlap=overlap;active=next;slots[active].owner.store(3);pending.store(-1,std::memory_order_release);overlap={};fade=previous>=0?0:1;
      // Reconstruct previous block overlap for the newly selected kernel.
      unsigned saved=head;head=(head+capacity-1)%capacity;Block ignored{};render(active,ignored,overlap);head=saved;
    }}
