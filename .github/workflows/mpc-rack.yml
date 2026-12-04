@@ -25,6 +25,8 @@ jobs:
         run: |
           git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk.git "$RUNNER_TEMP/mpc-sdk"
           git -C "$RUNNER_TEMP/mpc-sdk" checkout c2a720c87dd68cec2d95fe0382099f9b279c3707
+      - name: Apply explicit telemetry state semantics
+        run: python mpc/tools/patch_telemetry.py "$RUNNER_TEMP/mpc-sdk"
       - name: Build ARM32 and ARM64
         run: python "$RUNNER_TEMP/mpc-sdk/tools/build.py" "$GITHUB_WORKSPACE/mpc"
       - name: Customize original rack skin
