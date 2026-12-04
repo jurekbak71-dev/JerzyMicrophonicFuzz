@@ -23,3 +23,9 @@ for style in ('steel_large','steel_warm','black_anodized','steel_bright','chrome
     strip.save(out/(style+'.png'))
     if style=='steel_large':strip.save(out/'original-steel.png')
 print('Seven original hash-locked knob styles converted')
+
+# Use the actual rack substrate, without desktop labels at incompatible positions.
+rack=load('rack_base.png').resize((1280,628),Image.Resampling.LANCZOS)
+rack.save(out/'rack-background.png')
+for name,col in [('meter_off',(28,31,35,255)),('meter_peak',(255,170,50,255)),('meter_rms',(85,195,120,255))]:
+    Image.new('RGBA',(36,200),col).save(out/(name+'.png'))
