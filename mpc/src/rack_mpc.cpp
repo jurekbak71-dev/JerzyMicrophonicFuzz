@@ -46,7 +46,7 @@ public:
         addParam(mpc::floatParam("irMix","IR Mix",0,1,0.5,"",2));
         addParam(mpc::floatParam("early","Early Reflect",0,1,0.3,"",2));
         addParam(mpc::floatParam("decay","Room Decay",0,1,0.4,"",2));
-        for(const auto& item : std::array<std::pair<const char*,const char*>,5>{{{"peakL","Peak L"},{"peakR","Peak R"},{"rmsL","RMS L"},{"rmsR","RMS R"},{"scope","Scope"}}}) { auto m=mpc::floatParam(item.first,item.second,0,1,0,"",3); m.automatable=false; addParam(m); }
+        for(const auto& item : std::array<std::pair<const char*,const char*>,5>{{{"peakL","Peak L"},{"peakR","Peak R"},{"rmsL","RMS L"},{"rmsR","RMS R"},{"scope","Scope"}}}) { auto m=mpc::floatParam(item.first,item.second,0,1,0,"",3); m.automatable=false; m.telemetry=true; addParam(m); }
         addParam(mpc::choiceParam("roomMode","IR Source",{"User","Factory"},0));
         addParam(mpc::choiceParam("factoryIR","Factory Room",{"Booth","Small Room","Studio","Plate","Hall"},0));
     }
