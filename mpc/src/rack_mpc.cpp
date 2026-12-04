@@ -45,6 +45,7 @@ public:
         addParam(mpc::floatParam("irMix","IR Mix",0,1,0.5,"",2));
         addParam(mpc::floatParam("early","Early Reflect",0,1,0.3,"",2));
         addParam(mpc::floatParam("decay","Room Decay",0,1,0.4,"",2));
+        for(const auto& item : std::array<std::pair<const char*,const char*>,5>{{{"peakL","Peak L"},{"peakR","Peak R"},{"rmsL","RMS L"},{"rmsR","RMS R"},{"scope","Scope"}}}) { auto m=mpc::floatParam(item.first,item.second,0,1,0,"",3); m.automatable=false; addParam(m); }
     }
     void prepare(double sr,int) override {engine.prepare(sr);engine.clearIR();roomDelay={};cursor=0;}
     void reset() override {engine.reset();roomDelay={};cursor=0;}
@@ -86,6 +87,7 @@ public:
         p.early = 0.0f + (1.0f)*normalized(32,0.3f);
         p.decay = 0.0f + (1.0f)*normalized(33,0.4f);
         engine.beginBlock();
+        float peakL=0,peakR=0; double sumL=0,sumR=0;
         for(int i=0;i<ctx.numFrames;++i){
             float l=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0;
             float r=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l;
@@ -94,9 +96,12 @@ public:
             std::array<float,2> reflected{roomDelay[0][cursor],roomDelay[1][cursor]},pickup{};
             engine.process(l,r,p,ctx.numOutputs>1,&reflected,&pickup);
             roomDelay[0][cursor]=pickup[0];roomDelay[1][cursor]=pickup[1];cursor=(cursor+1)%128;
+            peakL=std::max(peakL,std::abs(l));peakR=std::max(peakR,std::abs(r));sumL+=double(l)*l;sumR+=double(r)*r;
+            if(i==ctx.numFrames-1)setNormalised(38,std::clamp(.5f+.25f*(l+r),0.f,1.f));
             if(ctx.outputs[0])ctx.outputs[0][i]=l;
             if(ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=r;
         }
+        setNormalised(34,peakL);setNormalised(35,peakR);setNormalised(36,float(std::sqrt(sumL/ctx.numFrames)));setNormalised(37,float(std::sqrt(sumR/ctx.numFrames)));
     }
 };
 MPC_PLUGIN_ENTRY(RackMPC)
