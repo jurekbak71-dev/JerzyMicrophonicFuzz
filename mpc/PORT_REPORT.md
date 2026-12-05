@@ -1,4 +1,0 @@
-# Microphonic Fuzz MPC — 2026-12-03
-Original main branch contains a four-parameter JUCE scaffold, not the planned virtual microphone/IR engine. Port preserves the float processing equation and independent per-channel feedback. No new DSP algorithms, limiter, or synthetic IRs. Native one-page GUI, four Q-Link controls, separate mpc-gen2 branch.
-Tests: 405 parameter/block combinations comparing the extracted core with the source equation, stereo isolation, reset and in-place; configured but not yet run at time of writing. SDK build ARM32/ARM64 and host simulator configured.
-Known inherited behavior: high gain/feedback may sustain a nonzero output after input stops; output gain up to 2 can clip. No silent modification of original behavior. Hardware CPU, stability, full VST3 comparison and GUI unverified. Missing virtual mic, convolution, modulation and limiter remain future source features.
